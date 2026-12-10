@@ -65,7 +65,7 @@ function isCorrect(userAnswer, correctAnswer) {
 }
 
 function checkAnswer(userAnswer) {
-  // A second click should never give extra points.
+  //no extra points
   if (answered) {
     return;
   }
@@ -122,7 +122,7 @@ function showResult() {
     message = "Keep practising.";
   }
   resultText.textContent = playerName + ", you got " + correctCount + " of " +
-    questions.length + " right (" + percent.toFixed(0) + "%) and " + score + " points. " + message;
+      questions.length + " right (" + percent.toFixed(0) + "%) and " + score + " points. " + message;
   if (score > bestScore) {
     bestScore = score;
   }
@@ -139,18 +139,7 @@ function showResult() {
 }
 
 function resetGame() {
-  // Keep the name and best score so the same player can try again.
+  // try again
   currentIndex = 0;
   correctCount = 0;
-  score = 0;
-  streak = 0;
-  results = [];
-  scoreText.textContent = "Score: 0";
-  streakText.textContent = "Streak: 0";
-  titleText.textContent = "Good luck, " + playerName + "!";
-  resultScreen.classList.add("hidden");
-  quizScreen.classList.remove("hidden");
-  showQuestion();
-}
-
-againButton.addEventListener("click", resetGame);
+  score = 0;}
