@@ -19,25 +19,25 @@ let bestScore = 0;
 let answered = false;
 let results = [];
 
-const titleText = document.getElementById("title");
-const startScreen = document.getElementById("start-screen");
-const nameInput = document.getElementById("name-input");
-const startButton = document.getElementById("start-button");
-const startMessage = document.getElementById("start-message");
-const quizScreen = document.getElementById("quiz-screen");
+const titleText = document.getElementById("Title");
+const startScreen = document.getElementById("start_screen");
+const nameInput = document.getElementById("name_input");
+const startButton = document.getElementById("start_button");
+const startMessage = document.getElementById("start_message");
+const quizScreen = document.getElementById("quiz_screen");
 const progress = document.getElementById("progress");
 const questionText = document.getElementById("question");
-const trueButton = document.getElementById("true-button");
-const falseButton = document.getElementById("false-button");
+const trueButton = document.getElementById("true_button");
+const falseButton = document.getElementById("false_button");
 const feedbackText = document.getElementById("feedback");
 const streakText = document.getElementById("streak");
 const scoreText = document.getElementById("score");
-const nextButton = document.getElementById("next-button");
-const resultScreen = document.getElementById("result-screen");
+const nextButton = document.getElementById("next_button");
+const resultScreen = document.getElementById("result_screen");
 const resultText = document.getElementById("result");
-const bestScoreText = document.getElementById("best-score");
-const answersList = document.getElementById("answers-list");
-const againButton = document.getElementById("again-button");
+const bestScoreText = document.getElementById("best_score");
+const answersList = document.getElementById("answers_list");
+const againButton = document.getElementById("again_button");
 
 function showQuestion() {
   answered = false;
@@ -65,7 +65,7 @@ function isCorrect(userAnswer, correctAnswer) {
 }
 
 function checkAnswer(userAnswer) {
-  //no extra points
+  //no extra points if answered
   if (answered) {
     return;
   }
@@ -139,7 +139,18 @@ function showResult() {
 }
 
 function resetGame() {
-  // try again
+  // Keep the name and best score so the same player can try again.
   currentIndex = 0;
   correctCount = 0;
-  score = 0;}
+  score = 0;
+  streak = 0;
+  results = [];
+  scoreText.textContent = "Score: 0";
+  streakText.textContent = "Streak: 0";
+  titleText.textContent = "Good luck, " + playerName + "!";
+  resultScreen.classList.add("hidden");
+  quizScreen.classList.remove("hidden");
+  showQuestion();
+}
+
+againButton.addEventListener("click", resetGame);
